@@ -1,0 +1,4 @@
+# this repository ships no binaries: packages and work folders stay out of git
+dist/
+*.deb
+*.tar.xz

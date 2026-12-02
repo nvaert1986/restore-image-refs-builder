@@ -1,0 +1,5 @@
+FROM docker.io/library/debian:trixie
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    build-essential bc bison flex libelf-dev libdw-dev libssl-dev cpio python3 perl kmod gawk \
+    autoconf automake libtool uuid-dev libblkid-dev zlib1g-dev libtirpc-dev git ca-certificates \
+    dpkg-dev fakeroot lintian file xz-utils zstd && rm -rf /var/lib/apt/lists/*

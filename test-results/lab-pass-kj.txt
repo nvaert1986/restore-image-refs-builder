@@ -1,0 +1,29 @@
+=== batch k (20 disks) 16:54:40
+run: 44 init checks passed
+run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/pbs-restore-image-refs/ktest/logs/vm-pbsri-refs.log)
+run: img0 (base_c64k_6.2.9200.16384.vhd): 10119 entries equal (3 files with holes, 0 streams)
+run: img1 (features_c64k_6.2.9200.16384.vhd): 16 entries equal (0 files with holes, 0 streams)
+run: img2 (base_c64k_6.3.9600.17415.vhd): 10121 entries equal (3 files with holes, 7 streams)
+run: img3 (features_c64k_6.3.9600.17415.vhd): 16 entries equal (0 files with holes, 0 streams)
+run: img4 (exp061_after.raw): 1049 entries equal (1 files with holes, 4 streams)
+run: img5 (exp061_before.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img6 (exp061_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img7 (exp062_after.raw): 1049 entries equal (1 files with holes, 4 streams)
+run: img8 (exp062_before.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img9 (exp062_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img10 (exp063_after.raw): 1049 entries equal (1 files with holes, 4 streams)
+run: img11 (exp063_before.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img12 (exp063_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img13 (exp064_after.raw): 1049 entries equal (1 files with holes, 4 streams)
+run: img14 (exp064_before.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img15 (exp064_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
+run: img16 (exp065_before.raw): 1044 entries equal (1 files with holes, 0 streams)
+run: img17 (exp111_after.raw): 1049 entries equal (1 files with holes, 2 streams)
+run: img18 (exp111_before.raw): 1044 entries equal (1 files with holes, 0 streams)
+run: img19 (exp111_mid.raw): 1044 entries equal (1 files with holes, 0 streams)
+=== batch k done 16:55:02
+=== batch j (8 disks) 16:55:02
+run: 7 init checks passed
+run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/pbs-restore-image-refs/ktest/logs/vm-pbsri-refs.log)
+=== batch j done 16:55:05
+EXIT 0
