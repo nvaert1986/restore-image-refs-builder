@@ -1,20 +1,4 @@
-# linux-refs 1.5.2 kernel (bzImage a7fd5297...), lab image t082b-3.4/after.raw (Windows Server 2025 24H2, the moved-file case on a Server-2025-upgraded 3.4 volume; files f10 and f14)
-# manifest-after.json from Windows' own scan; listing-check also fails when two files share an inode number
-== 1.5.2 kernel
+# linux-refs 1.5.3 kernel (bzImage d53503f5...), lab image t082b-3.4/after.raw (the 1.5.2 moved-file case, still fixed)
 run: 25 init checks passed
-run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/restore-image-refs/ktest/logs-t082/vm-pbsri-refs.log)
+run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm-mnt.log)
 run: img0 (after.raw): 5 entries equal (1 files with holes, 2 streams)
-== 1.5.1 kernel, same image (shows what 1.5.2 fixes)
-run: 23 init checks passed
-run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/restore-image-refs/ktest/logs-t082-old/vm-old151.log)
-run: FAIL img0 (after.raw):
-    1 x attributes
-        f14: want ['20', '20020000', '00000220'], got ['21', '21000000', '00000021']
-    1 x btime
-        f14: want [1796299057, 864386400], got [1796299058, 66488000]
-    1 x content
-        f14: SHA-256 differs
-    1 x ino
-        f14: inode 9223378633924542466 also used by f10
-    1 x listxattr
-        f14: missing ['user.s1', 'user.s2'], extra []

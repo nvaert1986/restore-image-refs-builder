@@ -27,7 +27,7 @@ DMI: Memory slots populated: 1/1
 Hypervisor detected: KVM
 last_pfn = 0xffda max_arch_pfn = 0x400000000
 kvm-clock: Using msrs 4b564d01 and 4b564d00
-kvm-clock: using sched offset of 104439351 cycles
+kvm-clock: using sched offset of 103091571 cycles
 clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
 tsc: Detected 2918.400 MHz processor
 last_pfn = 0xffda max_arch_pfn = 0x400000000
@@ -37,19 +37,19 @@ Using GB pages for direct mapping
 RAMDISK: [mem 0x0ff13000-0x0ffcffff]
 ACPI: Early table checksum verification disabled
 ACPI: RSDP 0x00000000000F52F0 000014 (v00 BOCHS )
-ACPI: RSDT 0x000000000FFE239C 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
-ACPI: FACP 0x000000000FFE2248 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
-ACPI: DSDT 0x000000000FFE0040 002208 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: RSDT 0x000000000FFE2341 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000000FFE21F5 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000000FFE0040 0021B5 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
 ACPI: FACS 0x000000000FFE0000 000040
-ACPI: APIC 0x000000000FFE22BC 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
-ACPI: HPET 0x000000000FFE233C 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
-ACPI: WAET 0x000000000FFE2374 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
-ACPI: Reserving FACP table memory at [mem 0xffe2248-0xffe22bb]
-ACPI: Reserving DSDT table memory at [mem 0xffe0040-0xffe2247]
+ACPI: APIC 0x000000000FFE2269 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000000FFE22E1 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000000FFE2319 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0xffe21f5-0xffe2268]
+ACPI: Reserving DSDT table memory at [mem 0xffe0040-0xffe21f4]
 ACPI: Reserving FACS table memory at [mem 0xffe0000-0xffe003f]
-ACPI: Reserving APIC table memory at [mem 0xffe22bc-0xffe233b]
-ACPI: Reserving HPET table memory at [mem 0xffe233c-0xffe2373]
-ACPI: Reserving WAET table memory at [mem 0xffe2374-0xffe239b]
+ACPI: Reserving APIC table memory at [mem 0xffe2269-0xffe22e0]
+ACPI: Reserving HPET table memory at [mem 0xffe22e1-0xffe2318]
+ACPI: Reserving WAET table memory at [mem 0xffe2319-0xffe2340]
 ACPI: PM-Timer IO Port: 0x608
 ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
 IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
@@ -67,12 +67,10 @@ CPU topo: Num. nodes per package:  1
 CPU topo: Max. logical dies:       1
 CPU topo: Max. dies per package:   1
 CPU topo: Max. threads per core:   1
-CPU topo: Num. cores per package:     2
-CPU topo: Num. threads per package:   2
-CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+CPU topo: Num. cores per package:     1
+CPU topo: Num. threads per package:   1
+CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
 kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
-kvm-guest: KVM setup pv remote TLB flush
-kvm-guest: setup PV sched yield
 [gap 0x10000000-0xfeffbfff] available for PCI devices
 Booting paravirtualized kernel on KVM
 clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
@@ -88,10 +86,9 @@ Initmem setup node 0 [mem 0x0000000000001000-0x000000000ffd9fff]
 On node 0, zone DMA: 1 pages in unavailable ranges
 On node 0, zone DMA: 97 pages in unavailable ranges
 On node 0, zone DMA32: 38 pages in unavailable ranges
-setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
-percpu: Embedded 38 pages/cpu s117760 r8192 d29696 u1048576
-kvm-guest: PV spinlocks enabled
-PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+percpu: Embedded 38 pages/cpu s117760 r8192 d29696 u2097152
+kvm-guest: PV spinlocks disabled, single CPU
 Kernel command line: console=ttyS0 console=ttyS0 panic=-1
 random: crng init done
 printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
@@ -99,12 +96,12 @@ Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
 Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
 Built 1 zonelists, mobility grouping on.  Total pages: 65400
 mem auto-init: stack:all(zero), heap alloc:off, heap free:off
-SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
 rcu: Hierarchical RCU implementation.
-rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
 rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
-rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
-NR_IRQS: 4352, nr_irqs: 56, preallocated irqs: 16
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+NR_IRQS: 4352, nr_irqs: 48, preallocated irqs: 16
 rcu: srcu_init: Setting srcu_struct sizes based on contention.
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 Console: colour VGA+ 80x25
@@ -114,9 +111,6 @@ clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260
 APIC: Switch to symmetric I/O mode setup
 x2apic enabled
 APIC: Switched APIC routing to: physical x2apic
-kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
-kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
-kvm-guest: setup PV IPIs
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
 clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a11290c0c8, max_idle_ns: 440795344938 ns
 Calibrating delay loop (skipped) preset value.. 5836.80 BogoMIPS (lpj=11673600)
@@ -144,15 +138,13 @@ signal: max sigframe size: 1360
 rcu: Hierarchical SRCU implementation.
 rcu: 	Max phase no-delay instances is 1000.
 smp: Bringing up secondary CPUs ...
-smpboot: x86: Booting SMP configuration:
-.... node  #0, CPUs:      #1
-smp: Brought up 1 node, 2 CPUs
-smpboot: Total of 2 processors activated (11673.60 BogoMIPS)
-Memory: 228508K/261600K available (12953K kernel code, 891K rwdata, 2716K rodata, 856K init, 1068K bss, 31220K reserved, 0K cma-reserved)
+smp: Brought up 1 node, 1 CPU
+smpboot: Total of 1 processors activated (5836.80 BogoMIPS)
+Memory: 228980K/261600K available (12953K kernel code, 891K rwdata, 2716K rodata, 856K init, 1068K bss, 31064K reserved, 0K cma-reserved)
 devtmpfs: initialized
 x86/mm: Memory block size: 128MB
-posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
-futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
 NET: Registered PF_NETLINK/PF_ROUTE protocol family
 PCI: Using configuration type 1 for base access
 raid6: skipped pq benchmark and selected avx2x4
@@ -237,7 +229,7 @@ workingset: timestamp_bits=62 max_order=16 bucket_order=0
 squashfs: version 4.0 (2009/01/31) Phillip Lougher
 ntfs3: Enabled Linux POSIX ACLs support
 ntfs3: Read-only LZX/Xpress compression included
-JFS: nTxBlock = 1805, nTxLock = 14446
+JFS: nTxBlock = 1806, nTxLock = 14455
 SGI XFS with ACLs, security attributes, no debug enabled
 befs: version: 0.9.3
 ZFS: Loaded module v2.4.4-1, ZFS pool version 5000, ZFS filesystem version 5
@@ -246,15 +238,15 @@ ACPI: \_SB_.LNKD: Enabled at IRQ 11
 ACPI: \_SB_.LNKA: Enabled at IRQ 10
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
-virtio_blk virtio0: 2/0/0 default/read/poll queues
-virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
-virtio_blk virtio1: 2/0/0 default/read/poll queues
-virtio_blk virtio1: [vdb] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+virtio_blk virtio0: 1/0/0 default/read/poll queues
+virtio_blk virtio0: [vda] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+virtio_blk virtio1: 1/0/0 default/read/poll queues
+virtio_blk virtio1: [vdb] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
  vdb:
 device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
 NET: Registered PF_VSOCK protocol family
 IPI shorthand broadcast: enabled
-sched_clock: Marking stable (188743942, 47050945)->(238266130, -2471243)
+sched_clock: Marking stable (188237334, 34351521)->(225747119, -3158264)
 Btrfs loaded, zoned=no, fsverity=no
 Freeing unused kernel image (initmem) memory: 856K
 Write protecting the kernel read-only data: 18432k
@@ -262,18 +254,18 @@ Freeing unused kernel image (text/rodata gap) memory: 1380K
 Freeing unused kernel image (rodata/data gap) memory: 1380K
 Run /init as init process
 FSCHECK: ext4 entry .
-FSCHECK: ext4 entry ..
 FSCHECK: ext4 entry lost+found
+FSCHECK: ext4 entry ..
 FSCHECK: ext4 entry hello.txt
-EXT4-fs (vda): mounted filesystem 3354d5f7-f24d-42fb-b3c0-de4604802466 ro with ordered data mode. Quota mode: disabled.
 FSCHECK: ext4 read hello from ext4
 FSCHECK: ext4 /dev/vda OK (4 entries)
+EXT4-fs (vda): mounted filesystem ca1aa537-5b13-410c-8b08-e5e275dbd44f ro with ordered data mode. Quota mode: disabled.
+EXT4-fs (vda): unmounting filesystem ca1aa537-5b13-410c-8b08-e5e275dbd44f.
 FSCHECK: ntfs3 entry .
 FSCHECK: ntfs3 entry ..
 FSCHECK: ntfs3 entry hello.txt
 FSCHECK: ntfs3 read hello from ntfs
 FSCHECK: ntfs3 /dev/vdb OK (3 entries)
-EXT4-fs (vda): unmounting filesystem 3354d5f7-f24d-42fb-b3c0-de4604802466.
 FSCHECK: blockfs 	ext3
 FSCHECK: blockfs 	ext4
 FSCHECK: blockfs 	ext2

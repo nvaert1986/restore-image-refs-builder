@@ -4,7 +4,7 @@
 # Only bzImage changes; initramfs.img stays byte-identical to Proxmox's.
 # Runs in the builder container, /w = work dir.
 set -euo pipefail
-VER=1.1.0+refs1.5.2
+VER=1.1.0+refs1.5.3
 # fixed date: the same inputs give the same package
 DATE="Mon, 30 Nov 2026 15:48:00 +0100"
 export SOURCE_DATE_EPOCH=$(date -d "$DATE" +%s)
@@ -24,7 +24,7 @@ $P ($VER) trixie; urgency=medium
   * Local rebuild of 1.1.0 for single-file restore from Microsoft ReFS
     volumes. The restore-VM kernel (Ubuntu-7.0.0-43.43i1, Linux 7.0.14,
     Proxmox config-base and patches) is rebuilt with the read-only ReFS
-    driver of linux-refs v1.5.2 built in (CONFIG_REFS_FS=y). Nothing else
+    driver of linux-refs v1.5.3 built in (CONFIG_REFS_FS=y). Nothing else
     changes; initramfs.img is Proxmox's file, byte for byte.
   * To go back:
     apt install --allow-downgrades $P=1.1.0
@@ -39,7 +39,7 @@ cat >> $DOC/copyright <<'CR'
 Files: bzImage (fs/refs, built in)
 Copyright: linux-refs authors
 License: GPL-2.0-only
-Comment: Microsoft ReFS read-only driver, linux-refs v1.5.2,
+Comment: Microsoft ReFS read-only driver, linux-refs v1.5.3,
  https://github.com/nvaert1986/linux-refs
 CR
 size=$(du -sk --exclude=DEBIAN $R | cut -f1)
@@ -56,7 +56,7 @@ Priority: optional
 Homepage: https://github.com/nvaert1986/restore-image-refs-builder
 Description: Kernel/initramfs images for Proxmox Backup single-file restore (ReFS)
  Proxmox's proxmox-backup-restore-image 1.1.0 with the restore-VM kernel
- rebuilt to include the read-only Microsoft ReFS driver (linux-refs 1.5.2),
+ rebuilt to include the read-only Microsoft ReFS driver (linux-refs 1.5.3),
  so single-file restore can browse ReFS volumes of Windows guests.
  Local, unofficial rebuild. Revert with:
  apt install --allow-downgrades proxmox-backup-restore-image=1.1.0
