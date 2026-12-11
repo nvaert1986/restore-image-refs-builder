@@ -1,5 +1,5 @@
-=== batch a (36 disks) 16:26:04
-run: 48 init checks passed
+=== batch a (36 disks) 12:08:47
+run: 51 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm1/vm-mnt.log)
 run: img0 (base_c4k_14393.1884.vhd): 10122 entries equal (3 files with holes, 7 streams)
 run: img1 (base_c64k_14393.1884.vhd): 10122 entries equal (3 files with holes, 7 streams)
@@ -25,7 +25,7 @@ run: img20 (base_c4k_26100.33650.vhd): 10128 entries equal (3 files with holes, 
 run: img21 (base_c64k_26100.33650.vhd): 10128 entries equal (3 files with holes, 7 streams)
 run: img22 (features_c4k_26100.33650.vhd): 17 entries equal (0 files with holes, 3 streams)
 run: img23 (features_c64k_26100.33650.vhd): 17 entries equal (0 files with holes, 3 streams)
-run: 36 init checks passed
+run: 38 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm2/vm-mnt.log)
 run: img0 (damaged.vhd): 17 entries equal (0 files with holes, 3 streams, integrity/enabled-early.bin EIO)
 run: img1nocsum (damaged.vhd): 17 entries equal (0 files with holes, 3 streams, integrity/enabled-early.bin read with nocsum)
@@ -39,9 +39,9 @@ run: img8 (exp115_after.raw): 25 entries equal (0 files with holes, 0 streams, 1
 run: img9 (exp115_before.raw): 25 entries equal (0 files with holes, 0 streams, 0 refused)
 run: img10 (exp119_after.raw): 10 entries equal (0 files with holes, 0 streams, 4 refused)
 run: img11 (exp119_before.raw): 10 entries equal (0 files with holes, 0 streams, 0 refused)
-=== batch a done 16:27:03
-=== batch b (60 disks) 16:27:03
-run: 48 init checks passed
+=== batch a done 12:10:32
+=== batch b (60 disks) 12:10:32
+run: 51 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm1/vm-mnt.log)
 run: img0 (exp031_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
 run: img1 (exp032_mid.raw): 1045 entries equal (1 files with holes, 2 streams)
@@ -67,7 +67,7 @@ run: img20 (exp127_before.raw): 1044 entries equal (1 files with holes, 2 stream
 run: img21 (exp127_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
 run: img22 (exp128_after.raw): 1050 entries equal (1 files with holes, 4 streams)
 run: img23 (exp128_before.raw): 1044 entries equal (1 files with holes, 2 streams)
-run: 48 init checks passed
+run: 51 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm2/vm-mnt.log)
 run: img0 (exp128_mid.raw): 1044 entries equal (1 files with holes, 2 streams)
 run: img1 (exp129_after.raw): 1049 entries equal (1 files with holes, 4 streams)
@@ -93,7 +93,7 @@ run: img20 (exp135_after.raw): 12 entries equal (0 files with holes, 0 streams)
 run: img21 (exp136_after.raw): 12 entries equal (0 files with holes, 0 streams)
 run: img22 (exp137_after.raw): 12 entries equal (0 files with holes, 0 streams)
 run: img23 (exp138_after.raw): 12 entries equal (0 files with holes, 0 streams)
-run: 36 init checks passed
+run: 39 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm3/vm-mnt.log)
 run: img0 (exp139_after.raw): 12 entries equal (0 files with holes, 0 streams)
 run: img1 (exp158_after.raw): 12 entries equal (0 files with holes, 0 streams)
@@ -107,9 +107,9 @@ run: img8 (base_c4k_26100.6584.vhd): 10128 entries equal (3 files with holes, 7 
 run: img9 (base_c64k_26100.6584.vhd): 10128 entries equal (3 files with holes, 7 streams)
 run: img10 (features_c4k_26100.6584.vhd): 17 entries equal (0 files with holes, 3 streams)
 run: img11 (features_c64k_26100.6584.vhd): 17 entries equal (0 files with holes, 3 streams)
-=== batch b done 16:27:37
-=== batch g (43 disks) 16:27:37
-run: 48 init checks passed
+=== batch b done 12:11:34
+=== batch g (43 disks) 12:11:34
+run: 50 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm1/vm-mnt.log)
 run: img0 (exp055_after.raw): 77 entries equal (0 files with holes, 0 streams)
 run: img1 (exp055_before.raw): 77 entries equal (0 files with holes, 0 streams)
@@ -135,7 +135,7 @@ run: img20 (exp103_after.raw): 100 entries equal (0 files with holes, 0 streams)
 run: img21 (exp103_before.raw): 22 entries equal (0 files with holes, 0 streams)
 run: img22 (exp104_after.raw): 88 entries equal (0 files with holes, 0 streams)
 run: img23 (exp104_before.raw): 11 entries equal (0 files with holes, 0 streams)
-run: 43 init checks passed
+run: 45 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm2/vm-mnt.log)
 run: img0 (exp105_after.raw): 88 entries equal (0 files with holes, 0 streams)
 run: img1 (exp105_before.raw): 11 entries equal (0 files with holes, 0 streams)
@@ -155,4 +155,4 @@ run: img14 (exp112_snap.raw): 13 entries equal (4 files with holes, 35 streams)
 run: img15 (exp113_snap.raw): 13 entries equal (4 files with holes, 35 streams)
 run: img16 (exp114_snap.raw): 8 entries equal (7 files with holes, 8 streams)
 run: img17wsl (exp103_after.raw): 100 entries equal (0 files with holes, 0 streams)
-=== batch g done 16:29:08
+=== batch g done 12:13:13

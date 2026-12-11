@@ -1,5 +1,5 @@
-=== batch k (20 disks) 16:29:08
-run: 44 init checks passed
+=== batch k (20 disks) 12:13:14
+run: 45 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm-mnt.log)
 run: img0 (base_c64k_6.2.9200.16384.vhd): 10119 entries equal (3 files with holes, 0 streams)
 run: img1 (features_c64k_6.2.9200.16384.vhd): 16 entries equal (0 files with holes, 0 streams)
@@ -21,8 +21,8 @@ run: img16 (exp065_before.raw): 1044 entries equal (1 files with holes, 0 stream
 run: img17 (exp111_after.raw): 1049 entries equal (1 files with holes, 2 streams)
 run: img18 (exp111_before.raw): 1044 entries equal (1 files with holes, 0 streams)
 run: img19 (exp111_mid.raw): 1044 entries equal (1 files with holes, 0 streams)
-=== batch k done 16:29:19
-=== batch j (8 disks) 16:29:19
+=== batch k done 12:13:36
+=== batch j (8 disks) 12:13:36
 run: 7 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm-mnt.log)
-=== batch j done 16:29:21
+=== batch j done 12:13:37

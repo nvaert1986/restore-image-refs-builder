@@ -27,7 +27,7 @@ DMI: Memory slots populated: 1/1
 Hypervisor detected: KVM
 last_pfn = 0xffda max_arch_pfn = 0x400000000
 kvm-clock: Using msrs 4b564d01 and 4b564d00
-kvm-clock: using sched offset of 103091571 cycles
+kvm-clock: using sched offset of 124450011 cycles
 clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
 tsc: Detected 2918.400 MHz processor
 last_pfn = 0xffda max_arch_pfn = 0x400000000
@@ -140,7 +140,7 @@ rcu: 	Max phase no-delay instances is 1000.
 smp: Bringing up secondary CPUs ...
 smp: Brought up 1 node, 1 CPU
 smpboot: Total of 1 processors activated (5836.80 BogoMIPS)
-Memory: 228980K/261600K available (12953K kernel code, 891K rwdata, 2716K rodata, 856K init, 1068K bss, 31064K reserved, 0K cma-reserved)
+Memory: 228976K/261600K available (12961K kernel code, 891K rwdata, 2716K rodata, 856K init, 1068K bss, 31068K reserved, 0K cma-reserved)
 devtmpfs: initialized
 x86/mm: Memory block size: 128MB
 posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
@@ -246,26 +246,26 @@ virtio_blk virtio1: [vdb] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
 device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
 NET: Registered PF_VSOCK protocol family
 IPI shorthand broadcast: enabled
-sched_clock: Marking stable (188237334, 34351521)->(225747119, -3158264)
+FSCHECK: ext4 entry hello.txt
+FSCHECK: ext4 entry ..
+FSCHECK: ext4 entry .
+FSCHECK: ext4 entry lost+found
+FSCHECK: ext4 read hello from ext4
+FSCHECK: ext4 /dev/vda OK (4 entries)
+sched_clock: Marking stable (192239630, 35264569)->(229955321, -2451122)
 Btrfs loaded, zoned=no, fsverity=no
 Freeing unused kernel image (initmem) memory: 856K
 Write protecting the kernel read-only data: 18432k
-Freeing unused kernel image (text/rodata gap) memory: 1380K
+Freeing unused kernel image (text/rodata gap) memory: 1372K
 Freeing unused kernel image (rodata/data gap) memory: 1380K
 Run /init as init process
-FSCHECK: ext4 entry .
-FSCHECK: ext4 entry lost+found
-FSCHECK: ext4 entry ..
-FSCHECK: ext4 entry hello.txt
-FSCHECK: ext4 read hello from ext4
-FSCHECK: ext4 /dev/vda OK (4 entries)
-EXT4-fs (vda): mounted filesystem ca1aa537-5b13-410c-8b08-e5e275dbd44f ro with ordered data mode. Quota mode: disabled.
-EXT4-fs (vda): unmounting filesystem ca1aa537-5b13-410c-8b08-e5e275dbd44f.
+EXT4-fs (vda): mounted filesystem e3c835dc-c5a9-4783-baef-0015fe1be95a ro with ordered data mode. Quota mode: disabled.
 FSCHECK: ntfs3 entry .
 FSCHECK: ntfs3 entry ..
 FSCHECK: ntfs3 entry hello.txt
 FSCHECK: ntfs3 read hello from ntfs
-FSCHECK: ntfs3 /dev/vdb OK (3 entries)
+FSCHECK: ntfs3 /dev/vdb OK (3 entries)EXT4-fs (vda): unmounting filesystem e3c835dc-c5a9-4783-baef-0015fe1be95a.
+
 FSCHECK: blockfs 	ext3
 FSCHECK: blockfs 	ext4
 FSCHECK: blockfs 	ext2

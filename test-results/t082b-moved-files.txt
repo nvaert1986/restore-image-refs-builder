@@ -1,4 +1,4 @@
-# linux-refs 1.5.3 kernel (bzImage d53503f5...), lab image t082b-3.4/after.raw (the 1.5.2 moved-file case, still fixed)
-run: 25 init checks passed
+# linux-refs 1.6.0 kernel (bzImage 136923c8...), lab image t082b-3.4/after.raw (the 1.5.2 moved-file case, still fixed)
+run: 27 init checks passed
 run: KUnit: 0 suites passed, 0 failed (console: /mnt/vm/linux-refs-logs/vm-mnt.log)
 run: img0 (after.raw): 5 entries equal (1 files with holes, 2 streams)

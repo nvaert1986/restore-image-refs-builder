@@ -15,12 +15,12 @@ cp /w/src/src/config-base $K/config-base
 cd $K
 for p in ../../patches/kernel/*.patch; do patch -sNp1 < $p; done
 if [ "$variant" = refs ]; then
-	# same steps as linux-refs scripts/kernel-integrate.sh, from the v1.5.3 tag export
+	# same steps as linux-refs scripts/kernel-integrate.sh, from the v1.6.0 tag export
 	cp -a /w/refs-src/fs/refs fs/refs
 	sed -i '/source "fs\/ntfs3\/Kconfig"/a source "fs/refs/Kconfig"' fs/Kconfig
 	grep -q 'source "fs/refs/Kconfig"' fs/Kconfig
 	echo 'obj-$(CONFIG_REFS_FS)		+= refs/' >> fs/Makefile
-	printf '\n# Microsoft ReFS, read-only (linux-refs 1.5.3)\nCONFIG_REFS_FS=y\n' >> config-base
+	printf '\n# Microsoft ReFS, read-only (linux-refs 1.6.0)\nCONFIG_REFS_FS=y\n' >> config-base
 fi
 export KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=proxmox KBUILD_BUILD_VERSION=1 \
 	KBUILD_BUILD_TIMESTAMP="Thu Oct 29 18:16:54 UTC 2026"

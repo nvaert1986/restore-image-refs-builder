@@ -2,7 +2,7 @@
 
 Build scripts that rebuild the restore-VM kernel of Proxmox VE / Proxmox Backup
 Server single-file restore with the read-only ReFS driver from
-[linux-refs](https://github.com/nvaert1986/linux-refs) **v1.5.3**
+[linux-refs](https://github.com/nvaert1986/linux-refs) **v1.6.0**
 (`CONFIG_REFS_FS=y`). With the resulting package, "File Restore" in the PVE GUI
 on a PBS backup can browse ReFS volumes of Windows guests: ReFS 1.1 and 1.2
 (Windows Server 2012, 2012 R2) and ReFS 3.x (Windows Server 2016 to 2025,
@@ -17,19 +17,14 @@ asking Proxmox support about file-restore problems.
 package yourself, on your own machine, from Proxmox's public sources and the
 linux-refs release; `build.sh` downloads them at pinned commits and checksums.
 
-## What linux-refs 1.5.3 changes for restores
+## What linux-refs 1.6.0 changes for restores
 
-This recipe builds linux-refs 1.5.3, a fix release of the 1.5 series (no change to
-how other volumes are read). Both fixes concern files and folders that 1.5.2
-refused; it never returned wrong data for them:
-
-- Big files moved to another folder on volumes made as ReFS 3.4 or older (Windows
-  Server 2019, Windows 10, also after a newer Windows upgraded them to 3.7 or 3.14)
-  could not be read when they had many fragments or named streams. They read
-  normally now.
-- Some folders on ReFS 3.4 volumes that Windows Server 2025 upgraded could not be
-  opened ("more rows than counted"), after Windows' own failed renames or moves
-  left a stored entry count below the real one. They open with all their entries.
+This recipe builds linux-refs 1.6.0, a read-only release on top of 1.5.3. How
+volumes are read does not change: every lab volume reads as with 1.5.3. PBS file restore
+does not use the new kernel driver features (markers for compressed and shared
+files, the volume label and UUID, security descriptors as a raw extended attribute,
+NFS export, `checkpoint=older`); the restore-VM kernel has no fanotify and no user
+namespaces, so error reports to fanotify and idmapped mounts are not available there.
 
 ## What the package changes on the host
 
@@ -50,7 +45,7 @@ restore VM, and the disk is passed to it read-only.
 
 File restore looks for its kernel in the files of `proxmox-backup-restore-image`.
 The local build therefore keeps that package name, with the version
-`1.1.0+refs1.5.3`, so that installing it replaces Proxmox's package and
+`1.1.0+refs1.6.0`, so that installing it replaces Proxmox's package and
 reverting is a normal downgrade. The package marks itself as an unofficial local
 rebuild: the version suffix, the maintainer field, the description and a
 changelog entry all say so.
@@ -76,7 +71,7 @@ Steps of `build.sh`:
 
 1. Fetch Proxmox's `proxmox-backup-restore-image` source and its kernel and ZFS
    submodules at the commits of the 1.1.0 release, and `fs/refs` from the
-   linux-refs `v1.5.3` tag.
+   linux-refs `v1.6.0` tag.
 2. Download Proxmox's binary 1.1.0 package and check its SHA-256 (its
    `initramfs.img` and doc files are reused unchanged).
 3. Build the kernel in a Debian 13 podman container with the steps of Proxmox's
@@ -84,7 +79,7 @@ Steps of `build.sh`:
 4. Repack the package with the new `bzImage`.
 5. Compare the `bzImage` with the reference build.
 
-Result: `~/restore-image-work/dist/proxmox-backup-restore-image_1.1.0+refs1.5.3_amd64.deb`.
+Result: `~/restore-image-work/dist/proxmox-backup-restore-image_1.1.0+refs1.6.0_amd64.deb`.
 A failed step points to its log in the work folder. Running it again with the
 same work folder reuses the downloaded sources.
 
@@ -98,7 +93,7 @@ The build is reproducible. At the end `build.sh` prints the SHA-256 of your
 
 | Reference | |
 |---|---|
-| `bzImage` SHA-256 | `d53503f51e6e399a7493d5d17d7c7f1d9d72d110eaa5fb1e015c47f46797b6dd` |
+| `bzImage` SHA-256 | `136923c8a5d9f26b451f0394c63f5409be3747f0bb0b91dfa7e268c5a7f32fb1` |
 | toolchain | gcc 14.2.0-19, binutils 2.44-3 (Debian 13) |
 
 With the same toolchain your image matches byte for byte. If Debian has updated
@@ -110,8 +105,8 @@ versions; the kernel is then built from the same sources with a newer compiler.
 Copy the `.deb` to the node and install it:
 
 ```
-apt install ./proxmox-backup-restore-image_1.1.0+refs1.5.3_amd64.deb
-dpkg-query -W proxmox-backup-restore-image     # 1.1.0+refs1.5.3
+apt install ./proxmox-backup-restore-image_1.1.0+refs1.6.0_amd64.deb
+dpkg-query -W proxmox-backup-restore-image     # 1.1.0+refs1.6.0
 ```
 
 The install fires the `proxmox-backup-restore-image-update` trigger, which makes
@@ -146,7 +141,7 @@ dpkg-query -W proxmox-backup-restore-image
 sha256sum /usr/lib/x86_64-linux-gnu/proxmox-backup/file-restore/bzImage
 ```
 
-The version must be `1.1.0+refs1.5.3` and the SHA-256 must be the one `build.sh`
+The version must be `1.1.0+refs1.6.0` and the SHA-256 must be the one `build.sh`
 printed for your build. Proxmox's original `bzImage` starts with `60c7cc3a61c9`.
 
 ### 3. Verify with a restore
@@ -191,7 +186,7 @@ This installs Proxmox's original from the Proxmox repository again.
 
 ## Proxmox updates
 
-No apt pin is needed. Version `1.1.0+refs1.5.3` sorts above `1.1.0` and below
+No apt pin is needed. Version `1.1.0+refs1.6.0` sorts above `1.1.0` and below
 `1.1.1`, so:
 
 - `apt upgrade` does not swap it back to 1.1.0;
@@ -211,13 +206,13 @@ No apt pin is needed. Version `1.1.0+refs1.5.3` sorts above `1.1.0` and below
   the obligations of those licenses (such as offering the corresponding source)
   and Proxmox's trademark policy apply to you.
 
-## How it was built and checked (2026-11-30, rebuilt for linux-refs 1.5.2 on 2026-12-04 and for 1.5.3 on 2026-12-10)
+## How it was built and checked (2026-11-30, rebuilt for linux-refs 1.5.2 on 2026-12-04, for 1.5.3 on 2026-12-10 and for 1.6.0 on 2026-12-11)
 
 - Source: `git.proxmox.com/git/proxmox-backup-restore-image.git` at `029559c`
   ("bump version to 1.1.0"), submodules ubuntu-kernel `49ecb900` (Ubuntu-7.0.0-43.43i1,
   Linux 7.0.14) and ZFS `71a9f957` (zfs-2.4.4); Proxmox's kernel and ZFS patches;
   `config-base` + `allnoconfig`, ZFS built in via `copy-builtin`, the same steps as
-  their `src/Makefile`. ReFS from `git archive v1.5.3 fs/refs` of linux-refs.
+  their `src/Makefile`. ReFS from `git archive v1.6.0 fs/refs` of linux-refs.
 - Toolchain: Debian 13 container, gcc 14.2.0-19 and binutils 2.44, the same as in
   Proxmox's own `bzImage` banner.
 - A stock rebuild (no ReFS) matches Proxmox's `bzImage` in size and in all strings
@@ -229,15 +224,15 @@ No apt pin is needed. Version `1.1.0+refs1.5.3` sorts above `1.1.0` and below
   `proxmox-backup-file-restore` 4.2.8-1: stock 1.1.0, then the rebuilt package, then
   back to 1.1.0. The trigger regenerated the cache each time, Proxmox's `bzImage` was
   back after the revert and `dpkg --verify` was clean. (Done with the 1.5.1 package;
-  the 1.5.3 package differs only in `bzImage` and the version strings, and this test
+  the 1.6.0 package differs only in `bzImage` and the version strings, and this test
   was not repeated.)
-- 1.5.3: the build ran twice, in two fresh work folders, with the same builder image
-  and toolchain as the 1.5.1 and 1.5.2 builds; both gave the `bzImage` SHA-256 above and the
+- 1.6.0: the build ran twice, in two fresh work folders, with the same builder image
+  and toolchain as the 1.5.1 to 1.5.3 builds; both gave the `bzImage` SHA-256 above and the
   same `.deb`. The `initramfs.img` in the package is byte-identical to Proxmox's.
 
-## Boot tests (2026-12-10, QEMU with KVM, linux-refs 1.5.3)
+## Boot tests (2026-12-11, QEMU with KVM, linux-refs 1.6.0)
 
-Run with the linux-refs 1.5.3 kernel test harness (`tests/kernel/run.sh`,
+Run with the linux-refs 1.6.0 kernel test harness (`tests/kernel/run.sh`,
 `lab-pass.sh`, KUnit not expected because this kernel has none), against the
 reference `bzImage`:
 
@@ -255,11 +250,13 @@ reference `bzImage`:
   both files have their own inode number and their content matches Windows' scan
   (the 1.5.1 kernel gave `f14` the inode of `f10` and wrong data on this image).
   Log: `test-results/t082b-moved-files.txt`.
-- The two 1.5.3 fixes were checked in the linux-refs 1.5.3 release gate: KUnit cases
-  for both rules, and a test that reads every file and folder of 33 Windows-written
-  lab volumes with moved files (1.5.2 fails on 28 of them, 1.5.3 reads them all).
-  That test was not repeated with this kernel: those volumes have no manifest for the
-  kernel test harness.
+- The lab walk of linux-refs 1.6.0 also checks its new kernel features on every disk
+  (compression and sharing markers, file handles, volume label and UUID, security
+  descriptors); they behave as in the linux-refs 1.6.0 release gate. The fanotify and
+  idmapped-mount checks are skipped: this kernel has neither (`CONFIG_FANOTIFY`,
+  `CONFIG_USER_NS` off in Proxmox's config). The two 1.5.3
+  fixes (big files moved on 3.4-origin volumes, folders counted low) were checked in
+  the linux-refs 1.5.3 and 1.6.0 release gates.
 - ext4 and NTFS (ntfs3) still mount and read in 256 MiB of RAM, and `refs` is listed
   in `/proc/filesystems` as a block filesystem (what the restore daemon tries).
   Console: `test-results/ext4-ntfs-console.txt`, init: `test-results/fscheck-init.c`.
@@ -276,4 +273,4 @@ open through File Restore with this kernel.
 ## Not tested yet
 
 - The remaining lab batches on this kernel (large volume, ReFS 3.5 to 3.13, 3.x fault
-  injection). The driver passed them in the linux-refs 1.5.3 release gate.
+  injection). The driver passed them in the linux-refs 1.6.0 release gate.
